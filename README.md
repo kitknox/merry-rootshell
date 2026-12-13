@@ -41,8 +41,14 @@ This build used Xcode 27.1 with the visionOS SDK and Rust
 MERRY_RUST_TOOLCHAIN=nightly-2026-12-02 \
   MERRY_XCFRAMEWORK_OUT="$PWD/Artifacts" \
   bash ../merry/sdks/swift/scripts/build-xcframework.sh --preset rootshell
-swift package compute-checksum Artifacts/MerryFFI.xcframework.zip
+bash scripts/package-xcframework.sh
 ```
+
+The packaging script moves the header and module map under
+`Headers/CMerryFFI/` in each slice, recreates the ZIP and prints its final
+checksum. Xcode copies static library headers to a shared include directory.
+This layout lets Merry and GhosttyKit coexist without both writing
+`include/module.modulemap`. Use the checksum from this final step.
 
 When changing revisions, refresh `Sources/Merry` (excluding `Macros.swift`)
 and `Sources/MerryFFI` from the same upstream `sdks/swift/Sources` tree.

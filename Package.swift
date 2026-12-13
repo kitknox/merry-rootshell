@@ -12,8 +12,8 @@ if FileManager.default.fileExists(atPath: root.appendingPathComponent(artifact).
 } else {
     ffi = .binaryTarget(
         name: "CMerryFFI",
-        url: "https://github.com/kitknox/merry-rootshell/releases/download/v0.1.6/MerryFFI.xcframework.zip",
-        checksum: "fb4a832e2927401b5ee36ec585dd90f6929ba4e0898e5de91869f2252ed932da"
+        url: "https://github.com/kitknox/merry-rootshell/releases/download/v0.1.7/MerryFFI.xcframework.zip",
+        checksum: "dd3d99b679370cf03426bf6237bef91ff10624c254adf41c720d431360eb3030"
     )
 }
 
