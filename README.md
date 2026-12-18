@@ -1,6 +1,6 @@
 # Merry for rootshell
 
-This Swift package exposes the `Merry` library from [Merry 0.1.6 at 93a26b51](https://github.com/locez/merry/tree/93a26b51061810b056156ca9e29048110485ad32).
+This Swift package exposes the `Merry` library from [Merry 0.1.6 at fa134164](https://github.com/locez/merry/tree/fa1341645230a88c54ec1e9f0baa6050f6e7e08a).
 It pairs the Swift SDK and generated UniFFI bindings from that revision with the
 Rust static libraries in `MerryFFI.xcframework`. It includes the virtual
 terminal, syntax highlighting and Bash parsing. It omits the optional
@@ -34,14 +34,16 @@ SwiftPM requests the archive from the release URL in `Package.swift`
 and verifies its SHA-256 checksum. That URL requires a published release.
 
 To rebuild, check out the linked revision of Merry in a sibling directory.
-This build used Xcode 27.1 with the visionOS SDK and Rust
+This build used Xcode 27.3 with the visionOS SDK and Rust
 `nightly-2026-12-02` with `rust-src`. From this package directory, run
 
 ```sh
-MERRY_RUST_TOOLCHAIN=nightly-2026-12-02 \
-  MERRY_XCFRAMEWORK_OUT="$PWD/Artifacts" \
-  bash ../merry/sdks/swift/scripts/build-xcframework.sh --preset rootshell
-bash scripts/package-xcframework.sh
+(
+  cd ../merry || exit 1
+  MERRY_RUST_TOOLCHAIN=nightly-2026-12-02 \
+    MERRY_XCFRAMEWORK_OUT="$PWD/../merry-rootshell/Artifacts" \
+    bash sdks/swift/scripts/build-xcframework.sh --preset rootshell
+) && bash scripts/package-xcframework.sh
 ```
 
 The packaging script moves the header and module map under
