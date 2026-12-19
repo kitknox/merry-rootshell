@@ -69,7 +69,6 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
         agentID: String,
         taskID: String,
         summary: String,
-        outputPaths: [String],
         changedPaths: [String],
         usage: ModelUsage?,
         source: EventSource
@@ -93,7 +92,7 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
     case todoListUpdated(items: [TodoItem], source: EventSource)
     case runFailed(diagnostic: EventDiagnostic, source: EventSource)
     case runCancelled(diagnostic: EventDiagnostic, source: EventSource)
-    case interactiveRunStateChanged(state: InteractiveRunState)
+    case agentRunStateChanged(state: AgentRunState)
     case queuedInputAccepted(inputs: [QueuedInput])
     case queuedInputsChanged(inputs: InteractiveInputSnapshot)
     case closed
@@ -141,7 +140,6 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
         case role
         case status
         case summary
-        case outputPaths = "output_paths"
         case changedPaths = "changed_paths"
         case diagnostic
         case mode
@@ -286,7 +284,6 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
                 agentID: try container.decode(String.self, forKey: .agentID),
                 taskID: try container.decode(String.self, forKey: .taskID),
                 summary: try container.decode(String.self, forKey: .summary),
-                outputPaths: try container.decode([String].self, forKey: .outputPaths),
                 changedPaths: try container.decode([String].self, forKey: .changedPaths),
                 usage: try container.decodeIfPresent(ModelUsage.self, forKey: .usage),
                 source: try container.decode(EventSource.self, forKey: .source)
@@ -341,9 +338,9 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
                 diagnostic: try container.decode(EventDiagnostic.self, forKey: .diagnostic),
                 source: try container.decode(EventSource.self, forKey: .source)
             )
-        case "interactive_run_state_changed":
-            self = .interactiveRunStateChanged(
-                state: try container.decode(InteractiveRunState.self, forKey: .state)
+        case "agent_run_state_changed":
+            self = .agentRunStateChanged(
+                state: try container.decode(AgentRunState.self, forKey: .state)
             )
         case "queued_input_accepted":
             self = .queuedInputAccepted(
@@ -481,13 +478,12 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
             try container.encode(status, forKey: .status)
             try container.encode(source, forKey: .source)
         case let .subagentCompleted(
-            agentID, taskID, summary, outputPaths, changedPaths, usage, source
+            agentID, taskID, summary, changedPaths, usage, source
         ):
             try container.encode("subagent_completed", forKey: .type)
             try container.encode(agentID, forKey: .agentID)
             try container.encode(taskID, forKey: .taskID)
             try container.encode(summary, forKey: .summary)
-            try container.encode(outputPaths, forKey: .outputPaths)
             try container.encode(changedPaths, forKey: .changedPaths)
             try container.encodeIfPresent(usage, forKey: .usage)
             try container.encode(source, forKey: .source)
@@ -532,8 +528,8 @@ public enum RuntimeEvent: Sendable, Equatable, Codable {
             try container.encode("run_cancelled", forKey: .type)
             try container.encode(diagnostic, forKey: .diagnostic)
             try container.encode(source, forKey: .source)
-        case let .interactiveRunStateChanged(state):
-            try container.encode("interactive_run_state_changed", forKey: .type)
+        case let .agentRunStateChanged(state):
+            try container.encode("agent_run_state_changed", forKey: .type)
             try container.encode(state, forKey: .state)
         case let .queuedInputAccepted(inputs):
             try container.encode("queued_input_accepted", forKey: .type)

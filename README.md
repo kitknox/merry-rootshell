@@ -1,6 +1,6 @@
 # Merry for rootshell
 
-This Swift package exposes the `Merry` library from [Merry 0.1.6 at fa134164](https://github.com/locez/merry/tree/fa1341645230a88c54ec1e9f0baa6050f6e7e08a).
+This Swift package exposes the `Merry` library from [Merry 0.2.0 at a5eeb652](https://github.com/locez/merry/tree/a5eeb652d697ee7da27c330ca2e470b21f6b015e).
 It pairs the Swift SDK and generated UniFFI bindings from that revision with the
 Rust static libraries in `MerryFFI.xcframework`. It includes the virtual
 terminal, syntax highlighting and Bash parsing. It omits the optional
@@ -46,7 +46,7 @@ This build used Xcode 27.3 with the visionOS SDK and Rust
 ) && bash scripts/package-xcframework.sh
 ```
 
-The packaging script moves the header and module map under
+The packaging script checks the header and module map under
 `Headers/CMerryFFI/` in each slice, recreates the ZIP and prints its final
 checksum. Xcode copies static library headers to a shared include directory.
 This layout lets Merry and GhosttyKit coexist without both writing
